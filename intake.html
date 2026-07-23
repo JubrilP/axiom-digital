@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Axiom Digital — Client Intake Form</title>
+<meta name="description" content="Client intake form for Axiom Digital web design projects. Tell us about your business and what you need from your website."/>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  body{
+    font-family:'Jost',system-ui,sans-serif;font-weight:400;
+    background:#faf8f4;color:#191714;
+    padding:3rem 3rem 4rem;max-width:880px;margin:0 auto;
+    line-height:1.65;font-size:1rem;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* HEADER */
+  .header{
+    border-bottom:2px solid #191714;
+    padding-bottom:2rem;margin-bottom:2.5rem;
+    display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;
+  }
+  .brand{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2.2rem;font-weight:600;letter-spacing:.05em;line-height:1;
+  }
+  .brand span{color:#a8822f}
+  .doc-label{
+    font-size:.68rem;font-weight:500;letter-spacing:.28em;
+    text-transform:uppercase;color:#6b6252;text-align:right;line-height:1.8;
+  }
+  h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.8rem;font-weight:600;
+    margin-bottom:.45rem;letter-spacing:.01em;
+  }
+  .subtitle{
+    font-size:.7rem;font-weight:500;letter-spacing:.26em;
+    text-transform:uppercase;color:#8a6a22;
+    margin-bottom:2.2rem;
+  }
+
+  .intro-block{
+    background:#fff;border:1px solid rgba(184,146,63,.35);
+    padding:1.6rem 2rem;margin-bottom:2.2rem;
+  }
+  .intro-block p{font-size:.98rem;line-height:1.8;color:#3a352d}
+  .intro-block p + p{margin-top:.9rem}
+
+  /* SECTION HEADERS */
+  h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.5rem;font-weight:600;
+    margin:2.6rem 0 1rem;
+    padding-bottom:.5rem;
+    border-bottom:1px solid rgba(184,146,63,.45);
+    letter-spacing:.01em;
+  }
+  h2 .sec-num{
+    font-family:'Jost',sans-serif;font-size:.68rem;
+    font-weight:600;letter-spacing:.26em;color:#8a6a22;
+    margin-right:.7rem;text-transform:uppercase;
+  }
+  p{margin-bottom:.9rem;color:#3a352d}
+
+  /* FORM FIELDS */
+  .grid{display:grid;gap:1.1rem 1.8rem;margin-bottom:1.1rem}
+  .grid.two{grid-template-columns:1fr 1fr}
+  .grid.three{grid-template-columns:1fr 1fr 1fr}
+
+  label.lbl{
+    display:block;
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;
+    text-transform:uppercase;color:#5c5346;
+    margin-bottom:.4rem;
+  }
+  .req{color:#8a6a22;margin-left:.15rem}
+
+  .hint{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;font-size:.95rem;color:#6f6555;
+    display:block;margin:-.15rem 0 .45rem;line-height:1.5;
+  }
+
+  input[type=text],input[type=email],input[type=tel],input[type=url],textarea,select{
+    width:100%;
+    font-family:'Jost',system-ui,sans-serif;
+    font-size:1rem;font-weight:400;color:#191714;
+    background:#fff;
+    border:1px solid rgba(25,23,20,.28);
+    border-radius:2px;
+    padding:.65rem .8rem;
+    line-height:1.5;
+    transition:border-color .18s, box-shadow .18s;
+  }
+  textarea{resize:vertical;min-height:5.5rem;line-height:1.65}
+  input:focus,textarea:focus,select:focus{
+    outline:none;
+    border-color:#b8923f;
+    box-shadow:0 0 0 3px rgba(184,146,63,.18);
+  }
+  input::placeholder,textarea::placeholder{color:#a49a88;font-weight:400}
+
+  .field{margin-bottom:1.1rem}
+
+  /* CHECKBOXES */
+  .checks{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:.1rem 1.4rem;margin:.6rem 0 1.3rem;
+  }
+  .checks.two{grid-template-columns:repeat(2,1fr)}
+  .checks.four{grid-template-columns:repeat(4,1fr)}
+  .checks.inline{display:flex;gap:2rem;flex-wrap:wrap;margin:.4rem 0 1.2rem}
+
+  .check{
+    display:flex;align-items:center;
+    font-size:.95rem;color:#2e2a24;font-weight:400;
+    padding:.35rem 0;cursor:pointer;
+  }
+  .check:hover{color:#191714}
+  .check input[type=checkbox],.check input[type=radio]{
+    appearance:none;-webkit-appearance:none;
+    width:1.05rem;height:1.05rem;flex-shrink:0;
+    border:1.5px solid #b8923f;background:#fff;
+    margin-right:.65rem;cursor:pointer;
+    position:relative;
+    transition:background .15s;
+  }
+  .check input[type=radio]{border-radius:50%}
+  .check input[type=checkbox]:checked,.check input[type=radio]:checked{
+    background:#b8923f;
+  }
+  .check input[type=checkbox]:checked::after{
+    content:"";position:absolute;
+    left:.3rem;top:.1rem;width:.28rem;height:.55rem;
+    border:solid #fff;border-width:0 2px 2px 0;
+    transform:rotate(45deg);
+  }
+  .check input[type=radio]:checked::after{
+    content:"";position:absolute;
+    left:.25rem;top:.25rem;width:.4rem;height:.4rem;
+    border-radius:50%;background:#fff;
+  }
+  .check input:focus-visible{outline:2px solid #b8923f;outline-offset:2px}
+
+  /* CALLOUTS */
+  .highlight{
+    background:rgba(184,146,63,.10);
+    border-left:3px solid #b8923f;
+    padding:.95rem 1.3rem;
+    margin:1.2rem 0;
+    font-size:.95rem;color:#3a352d;
+  }
+  .notice{
+    background:#191714;color:#f2ece0;
+    padding:1.1rem 1.5rem;margin:1.5rem 0;
+    font-size:.94rem;line-height:1.8;
+  }
+  .notice strong{color:#d4ad5c}
+
+  /* SUBMIT */
+  .submit-wrap{
+    margin-top:2.5rem;padding-top:2rem;
+    border-top:2px solid #191714;
+  }
+  button[type=submit]{
+    font-family:'Jost',sans-serif;
+    font-size:.8rem;font-weight:600;letter-spacing:.2em;
+    text-transform:uppercase;
+    background:#191714;color:#f2ece0;
+    border:1px solid #191714;
+    padding:1.05rem 2.6rem;
+    cursor:pointer;
+    transition:background .2s,color .2s;
+  }
+  button[type=submit]:hover{background:#b8923f;border-color:#b8923f;color:#191714}
+  button[type=submit]:focus-visible{outline:2px solid #b8923f;outline-offset:3px}
+  .submit-note{
+    font-size:.88rem;color:#6f6555;margin-top:1rem;
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+  }
+
+  /* FOOTER */
+  .footer{
+    margin-top:3rem;padding-top:1.5rem;
+    border-top:1px solid rgba(184,146,63,.35);
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+    font-size:.68rem;font-weight:500;letter-spacing:.18em;
+    text-transform:uppercase;color:#8a806f;
+  }
+  .footer a{color:#8a806f;text-decoration:none;border-bottom:1px solid rgba(184,146,63,.4)}
+  .footer a:hover{color:#8a6a22}
+
+  .back-link{
+    display:inline-block;margin-bottom:1.5rem;
+    font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+    color:#6b6252;text-decoration:none;
+  }
+  .back-link:hover{color:#8a6a22}
+
+  /* RESPONSIVE */
+  @media (max-width:720px){
+    body{padding:1.5rem 1.25rem 3rem;font-size:1rem}
+    .header{flex-direction:column;align-items:flex-start;gap:.9rem}
+    .doc-label{text-align:left}
+    .brand{font-size:1.8rem}
+    h1{font-size:1.5rem}
+    .grid.two,.grid.three{grid-template-columns:1fr}
+    .checks,.checks.four,.checks.two{grid-template-columns:1fr 1fr}
+    .intro-block{padding:1.2rem 1.3rem}
+    button[type=submit]{width:100%;text-align:center}
+  }
+  @media (max-width:440px){
+    .checks,.checks.four,.checks.two{grid-template-columns:1fr}
+  }
+
+  /* PRINT */
+  @media print{
+    body{padding:1.5rem;font-size:.88rem;background:#fff}
+    .back-link,.submit-wrap{display:none}
+    h2{page-break-after:avoid}
+    .notice,.highlight,.intro-block{page-break-inside:avoid}
+    input,textarea,select{border:none;border-bottom:1px solid #999;border-radius:0}
+  }
+</style>
+</head>
+<body>
+
+<a class="back-link" href="index.html">&larr; Back to Axiom Digital</a>
+
+<div class="header">
+  <div class="brand">AXIOM<span>.</span>DIGITAL</div>
+  <div class="doc-label">
+    Client Intake Form<br/>
+    Version 1.0 · North Carolina
+  </div>
+</div>
+
+<h1>Client Intake Form</h1>
+<div class="subtitle">Axiom Digital · Jubril Parks · Sole Proprietor · North Carolina</div>
+
+<div class="intro-block">
+  <p>This form gives me everything I need to start building your website. The more detail you give here, the fewer rounds of back-and-forth we need, and the closer the first draft lands to what you actually want.</p>
+  <p>There are no wrong answers. If a question does not apply to your business, skip it. If you are not sure about something, put down your best guess and we will sort it out on our next call. Only your name, business name, and email are required.</p>
+</div>
+
+<!--
+  ===============================================================
+  FORM BACKEND - Formspree
+  Currently pointed at the shared endpoint used by the contact
+  form on index.html. To send intake submissions to their own
+  inbox thread, create a new form at formspree.io and replace
+  the ID in the action URL below.
+  ===============================================================
+-->
+<form action="https://formspree.io/f/xojbglqw" method="POST">
+  <input type="hidden" name="_subject" value="New Client Intake Form — Axiom Digital"/>
+
+<h2><span class="sec-num">01 —</span>Business Information</h2>
+
+<div class="grid two">
+  <div>
+    <label class="lbl" for="biz">Business Name <span class="req">*</span></label>
+    <input type="text" id="biz" name="Business Name" required/>
+  </div>
+  <div>
+    <label class="lbl" for="owner">Owner / Primary Contact <span class="req">*</span></label>
+    <input type="text" id="owner" name="Owner / Primary Contact" required/>
+  </div>
+</div>
+
+<div class="grid three">
+  <div>
+    <label class="lbl" for="phone">Phone</label>
+    <input type="tel" id="phone" name="Phone"/>
+  </div>
+  <div>
+    <label class="lbl" for="email">Email <span class="req">*</span></label>
+    <input type="email" id="email" name="email" required/>
+  </div>
+  <div>
+    <label class="lbl" for="besttime">Best Time to Reach You</label>
+    <input type="text" id="besttime" name="Best Time to Reach You" placeholder="Weekday mornings"/>
+  </div>
+</div>
+
+<div class="grid two">
+  <div>
+    <label class="lbl" for="city">Business Address / City</label>
+    <input type="text" id="city" name="Business Address / City"/>
+  </div>
+  <div>
+    <label class="lbl" for="industry">Industry / Type of Business</label>
+    <input type="text" id="industry" name="Industry / Type of Business" placeholder="HVAC, auto detailing, landscaping"/>
+  </div>
+</div>
+
+<div class="grid three">
+  <div>
+    <label class="lbl" for="years">Years in Business</label>
+    <input type="text" id="years" name="Years in Business"/>
+  </div>
+  <div>
+    <label class="lbl" for="employees">Number of Employees</label>
+    <input type="text" id="employees" name="Number of Employees"/>
+  </div>
+  <div>
+    <label class="lbl" for="existing">Existing Website</label>
+    <input type="text" id="existing" name="Existing Website" placeholder="None, or paste the URL"/>
+  </div>
+</div>
+
+<div class="grid two">
+  <div>
+    <label class="lbl" for="fb">Facebook</label>
+    <input type="text" id="fb" name="Facebook"/>
+  </div>
+  <div>
+    <label class="lbl" for="ig">Instagram / Other Social</label>
+    <input type="text" id="ig" name="Instagram / Other Social"/>
+  </div>
+</div>
+
+<h2><span class="sec-num">02 —</span>Goals for the Website</h2>
+<p>What do you want this website to accomplish? Check everything that applies.</p>
+
+<div class="checks two">
+  <label class="check"><input type="checkbox" name="Goals[]" value="Generate phone calls and leads"/>Generate phone calls and leads</label>
+  <label class="check"><input type="checkbox" name="Goals[]" value="Show up on Google searches"/>Show up on Google searches</label>
+  <label class="check"><input type="checkbox" name="Goals[]" value="Display my work or portfolio"/>Display my work or portfolio</label>
+  <label class="check"><input type="checkbox" name="Goals[]" value="Take bookings or appointments online"/>Take bookings or appointments online</label>
+  <label class="check"><input type="checkbox" name="Goals[]" value="Build credibility and trust"/>Build credibility and trust</label>
+  <label class="check"><input type="checkbox" name="Goals[]" value="Stop relying on word of mouth alone"/>Stop relying on word of mouth alone</label>
+  <label class="check"><input type="checkbox" name="Goals[]" value="Compete with larger companies"/>Compete with larger companies</label>
+  <label class="check"><input type="checkbox" name="Goals[]" value="Sell products or accept payments"/>Sell products or accept payments</label>
+</div>
+
+<div class="field">
+  <label class="lbl" for="success">What would make this website a success?</label>
+  <span class="hint">For example: "I want customers to call me instead of my competitor," or "I want people to see the quality of my work before they ever contact me."</span>
+  <textarea id="success" name="What would make this website a success"></textarea>
+</div>
+
+<h2><span class="sec-num">03 —</span>Your Customers</h2>
+
+<div class="field">
+  <label class="lbl" for="ideal">Who is your ideal customer?</label>
+  <span class="hint">Homeowners, contractors, other businesses, a certain age range or income level, and so on.</span>
+  <textarea id="ideal" name="Ideal Customer" style="min-height:4rem"></textarea>
+</div>
+
+<div class="grid two">
+  <div>
+    <label class="lbl" for="areas">Cities / Areas You Serve</label>
+    <input type="text" id="areas" name="Cities / Areas Served"/>
+  </div>
+  <div>
+    <label class="lbl" for="travel">How Far You Travel for Work</label>
+    <input type="text" id="travel" name="Travel Radius" placeholder="30 miles, all of Wake County"/>
+  </div>
+</div>
+
+<div class="field">
+  <label class="lbl" for="problem">What problem do you solve for them?</label>
+  <textarea id="problem" name="Problem You Solve" style="min-height:4rem"></textarea>
+</div>
+
+<div class="field">
+  <label class="lbl" for="different">What makes you different from your competitors?</label>
+  <span class="hint">This one matters more than any other answer on the form. It usually becomes the headline of your site.</span>
+  <textarea id="different" name="What Makes You Different"></textarea>
+</div>
+
+<h2><span class="sec-num">04 —</span>Services and Offerings</h2>
+
+<div class="field">
+  <label class="lbl" for="services">List every service or product you want featured</label>
+  <span class="hint">Be specific. These get organized into a clean services section.</span>
+  <textarea id="services" name="Services to Feature" style="min-height:7rem"></textarea>
+</div>
+
+<div class="grid two">
+  <div>
+    <label class="lbl" for="highvalue">Highest-Value Service</label>
+    <input type="text" id="highvalue" name="Highest-Value Service"/>
+  </div>
+  <div>
+    <label class="lbl" for="exclude">Anything You Do NOT Want Listed</label>
+    <input type="text" id="exclude" name="Services to Exclude"/>
+  </div>
+</div>
+
+<h2><span class="sec-num">05 —</span>Pages and Features</h2>
+<p>Pages you want included:</p>
+
+<div class="checks four">
+  <label class="check"><input type="checkbox" name="Pages[]" value="Home"/>Home</label>
+  <label class="check"><input type="checkbox" name="Pages[]" value="About"/>About</label>
+  <label class="check"><input type="checkbox" name="Pages[]" value="Services"/>Services</label>
+  <label class="check"><input type="checkbox" name="Pages[]" value="Gallery"/>Gallery</label>
+  <label class="check"><input type="checkbox" name="Pages[]" value="Contact"/>Contact</label>
+  <label class="check"><input type="checkbox" name="Pages[]" value="Testimonials"/>Testimonials</label>
+  <label class="check"><input type="checkbox" name="Pages[]" value="Pricing"/>Pricing</label>
+  <label class="check"><input type="checkbox" name="Pages[]" value="FAQ"/>FAQ</label>
+  <label class="check"><input type="checkbox" name="Pages[]" value="Blog"/>Blog</label>
+  <label class="check"><input type="checkbox" name="Pages[]" value="Service Areas"/>Service Areas</label>
+  <label class="check"><input type="checkbox" name="Pages[]" value="Financing"/>Financing</label>
+  <label class="check"><input type="checkbox" name="Pages[]" value="Other"/>Other</label>
+</div>
+
+<p>Features you want included:</p>
+
+<div class="checks three">
+  <label class="check"><input type="checkbox" name="Features[]" value="Contact form"/>Contact form</label>
+  <label class="check"><input type="checkbox" name="Features[]" value="Click-to-call button"/>Click-to-call button</label>
+  <label class="check"><input type="checkbox" name="Features[]" value="Online booking"/>Online booking</label>
+  <label class="check"><input type="checkbox" name="Features[]" value="Payment processing"/>Payment processing</label>
+  <label class="check"><input type="checkbox" name="Features[]" value="Google Maps embed"/>Google Maps embed</label>
+  <label class="check"><input type="checkbox" name="Features[]" value="Photo gallery"/>Photo gallery</label>
+  <label class="check"><input type="checkbox" name="Features[]" value="Before and after photos"/>Before and after photos</label>
+  <label class="check"><input type="checkbox" name="Features[]" value="Google reviews display"/>Google reviews display</label>
+  <label class="check"><input type="checkbox" name="Features[]" value="Social media links"/>Social media links</label>
+  <label class="check"><input type="checkbox" name="Features[]" value="Video section"/>Video section</label>
+  <label class="check"><input type="checkbox" name="Features[]" value="Email signup"/>Email signup</label>
+  <label class="check"><input type="checkbox" name="Features[]" value="Live chat"/>Live chat</label>
+</div>
+
+<div class="highlight">
+  Features not selected here fall outside the agreed scope of work. Anything added after the project begins requires a separate quote under <strong>Section 01</strong> of the Web Design Services Agreement.
+</div>
+
+<h2><span class="sec-num">06 —</span>Design Direction</h2>
+<p>What feel are you going for? Check up to three.</p>
+
+<div class="checks four">
+  <label class="check"><input type="checkbox" name="Design Direction[]" value="Clean and minimal"/>Clean and minimal</label>
+  <label class="check"><input type="checkbox" name="Design Direction[]" value="Bold and high-impact"/>Bold and high-impact</label>
+  <label class="check"><input type="checkbox" name="Design Direction[]" value="Professional"/>Professional</label>
+  <label class="check"><input type="checkbox" name="Design Direction[]" value="Warm and approachable"/>Warm and approachable</label>
+  <label class="check"><input type="checkbox" name="Design Direction[]" value="Dark and modern"/>Dark and modern</label>
+  <label class="check"><input type="checkbox" name="Design Direction[]" value="Bright and energetic"/>Bright and energetic</label>
+  <label class="check"><input type="checkbox" name="Design Direction[]" value="Rugged and industrial"/>Rugged and industrial</label>
+  <label class="check"><input type="checkbox" name="Design Direction[]" value="Premium and refined"/>Premium and refined</label>
+</div>
+
+<div class="grid two">
+  <div>
+    <label class="lbl" for="colors">Brand Colors (if you have them)</label>
+    <input type="text" id="colors" name="Brand Colors" placeholder="Navy and orange, or not sure yet"/>
+  </div>
+  <div>
+    <label class="lbl">Do You Have a Logo?</label>
+    <div class="checks inline" style="margin-top:.15rem">
+      <label class="check"><input type="radio" name="Has Logo" value="Yes"/>Yes</label>
+      <label class="check"><input type="radio" name="Has Logo" value="No"/>No</label>
+      <label class="check"><input type="radio" name="Has Logo" value="Need one"/>Need one</label>
+    </div>
+  </div>
+</div>
+
+<div class="field">
+  <label class="lbl" for="likes">List two or three websites whose look you like</label>
+  <span class="hint">Any industry is fine. These are used to understand your taste, not to copy.</span>
+  <textarea id="likes" name="Websites You Like" style="min-height:4rem"></textarea>
+</div>
+
+<div class="field">
+  <label class="lbl" for="avoid">Is there anything you definitely do not want?</label>
+  <span class="hint">For example: no dark backgrounds, nothing too flashy, no stock photos of people.</span>
+  <textarea id="avoid" name="Design Dislikes" style="min-height:4rem"></textarea>
+</div>
+
+<h2><span class="sec-num">07 —</span>Content and Assets</h2>
+
+<label class="lbl">Do you have professional photos of your work or business?</label>
+<div class="checks inline">
+  <label class="check"><input type="radio" name="Has Photos" value="Yes"/>Yes</label>
+  <label class="check"><input type="radio" name="Has Photos" value="No"/>No</label>
+  <label class="check"><input type="radio" name="Has Photos" value="Some, but they need work"/>Some, but they need work</label>
+</div>
+
+<label class="lbl">Do you have written descriptions of your services already?</label>
+<div class="checks inline">
+  <label class="check"><input type="radio" name="Has Copy" value="Yes"/>Yes</label>
+  <label class="check"><input type="radio" name="Has Copy" value="No"/>No</label>
+  <label class="check"><input type="radio" name="Has Copy" value="Partially"/>Partially</label>
+</div>
+
+<label class="lbl">Do you have customer reviews or testimonials you want featured?</label>
+<div class="checks inline">
+  <label class="check"><input type="radio" name="Has Reviews" value="Yes"/>Yes</label>
+  <label class="check"><input type="radio" name="Has Reviews" value="No"/>No</label>
+</div>
+
+<label class="lbl">Do you have any video content?</label>
+<div class="checks inline">
+  <label class="check"><input type="radio" name="Has Video" value="Yes"/>Yes</label>
+  <label class="check"><input type="radio" name="Has Video" value="No"/>No</label>
+</div>
+
+<div class="grid two">
+  <div>
+    <label class="lbl" for="domain">Domain Name (if you own one)</label>
+    <input type="text" id="domain" name="Domain Name" placeholder="yourbusiness.com"/>
+  </div>
+  <div>
+    <label class="lbl" for="host">Current Host (if any)</label>
+    <input type="text" id="host" name="Current Host" placeholder="GoDaddy, Wix, none"/>
+  </div>
+</div>
+
+<div class="grid two">
+  <div>
+    <label class="lbl" for="hours">Business Hours</label>
+    <input type="text" id="hours" name="Business Hours" placeholder="Mon-Fri 8-5, Sat by appointment"/>
+  </div>
+  <div>
+    <label class="lbl" for="sitephone">Phone Number to Display on the Site</label>
+    <input type="tel" id="sitephone" name="Phone to Display on Site"/>
+  </div>
+</div>
+
+<div class="notice">
+  <strong>Asset Deadline:</strong><br/>
+  Under <strong>Section 04</strong> of the Web Design Services Agreement, all logos, photos, written copy, and other required materials are due within <strong>14 calendar days</strong> of contract signing. If assets arrive later than that, the project pauses and the delivery timeline restarts from the date they are received. You can send files by email once this form is submitted.
+</div>
+
+<h2><span class="sec-num">08 —</span>Anything Else</h2>
+
+<div class="field">
+  <label class="lbl" for="other">Is there anything else worth knowing before work begins?</label>
+  <span class="hint">Concerns, hard deadlines, must-have details, or a bad experience with a previous web designer. All of it is useful.</span>
+  <textarea id="other" name="Additional Notes" style="min-height:7rem"></textarea>
+</div>
+
+<div class="highlight">
+  Once this form is submitted, I put together a written proposal confirming the scope, tier, and final price. Work begins after the proposal is accepted and the deposit described in <strong>Section 03</strong> of the Web Design Services Agreement has cleared.
+</div>
+
+<div class="submit-wrap">
+  <button type="submit">Submit Intake Form</button>
+  <p class="submit-note">You will get a confirmation, and I will follow up within one business day.</p>
+</div>
+
+</form>
+
+<div class="footer">
+  <span>Axiom Digital · Jubril Parks · North Carolina</span>
+  <span><a href="contract.html">Services Agreement</a></span>
+  <span>© 2025 Axiom Digital</span>
+</div>
+
+</body>
+</html>
